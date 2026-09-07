@@ -1,22 +1,10 @@
 # Codex CLI Target
 
-This target contains Logos assets intended to be installed onto Codex CLI.
+This target installs a minimal Codex native-subagent setup.
 
-Codex CLI is the primary implementation target for current Logos research. It
-lets Logos reuse the same core assets, prompt assembly, session state,
-manifests, and doctor checks while relying on Codex's native project
-instructions, config, sandbox, approvals, hooks, skills, MCP, and subagent
-surfaces.
+`logos install` writes `AGENTS.md`, `.codex/config.toml`, and four profiles in
+`.codex/agents/`. The profiles support concurrent read-only exploration, risk
+review, and verification planning, followed by a single scoped writer.
 
-Nous Mode is the default after install for Codex projects. State is stored in
-`.logos/session/nous-state.json` with `nous_mode: true`, while durable behavior
-is carried by `AGENTS.md`, the single repo skill `.agents/skills/nous/SKILL.md`,
-and step procedures under `.agents/logos/procedures/`.
-
-Codex target behavior is routed through Nous first. Use uninstall as the
-off-ramp when a project should no longer use Logos behavior.
-
-See:
-
-- `docs/targets/codex-cli/capabilities.md`
-- `docs/targets/codex-cli/guard-mapping.md`
+Runner shims, Nous mode, lifecycle hooks, stage procedures, and result records
+are not installed.

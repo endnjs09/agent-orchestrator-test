@@ -1,22 +1,15 @@
 # Overview
 
-Logos is a Codex CLI-mounted orchestration harness for AI coding work.
-
-Its primary goal is to make Codex-driven coding work more structured,
-auditable, and recoverable through planning, role routing, context control,
-tool discipline, verification, and run memory. Logos does not replace Codex CLI.
-It installs instructions, hooks, procedures, and runner shims onto Codex
-projects.
+Logos is a minimal Codex native-subagent setup for parallel coding work. It does
+not replace Codex CLI; it installs project guidance and four local agent
+profiles.
 
 ## What Logos Is
 
 Logos is:
 
-- a package of prompts, roles, rules, guards, workflows, hooks, and runner tools
 - an installer for the supported Codex CLI target
-- a runner-assisted workflow for intake, scan, spec, plan, execution, and
-  verification
-- a plugin-ready structure for future calibration packs
+- four purpose-specific native subagent profiles
 
 Logos is not:
 
@@ -27,66 +20,33 @@ Logos is not:
 
 ## Main Concepts
 
-`core`  
-Built-in Logos assets shared by generated instructions and runner prompts.
+`targets`
 
-`targets`  
 Installation surfaces for Codex CLI.
 
-`plugins`  
-Optional calibration packs that extend core behavior.
+`.codex/agents`
 
-`schemas`  
-Contracts for configuration, targets, plugins, benchmarks, runs, and reports.
-
-`benchmarks`  
-Repeatable tasks used to measure behavior.
-
-`.logos/plans`  
-Per-task planning artifacts, stage prompts, raw worker output, and normalized
-stage results.
-
-`.logos/runs`  
-Run-level evidence and execution state.
-
-`.logos/memory`  
-Compact resume summaries for long or interrupted tasks.
+Project-local `logos_explorer`, `logos_reviewer`, `logos_verifier`, and
+`logos_worker` profiles.
 
 ## Expected Flow
 
 ```text
 install Logos onto a Codex project
--> run a coding task through Nous
--> create or resume a Logos plan
--> route Codex through scan, intake, spec, plan, execution, and verification
--> execute tools under Codex sandbox and approval controls
--> write plan, run, memory, and evidence artifacts
+-> dispatch independent read-only agents in parallel when useful
+-> synthesize their findings
+-> run one scoped implementation worker when change is approved
 ```
 
 ## Calibration Strategy
 
-Logos improves behavior by adding structure around Codex:
-
-- separate planning from execution
-- require code evidence
-- ask clarifying questions before risky or under-specified implementation
-- generate task plans and specs
-- pass compressed context to executor roles
-- verify results against success criteria
-- classify failures before retrying
-- record durable memory and evidence for resume and review
+Logos improves behavior by giving Codex clear, reusable role prompts while
+keeping the parent agent responsible for task decomposition and synthesis.
 
 ## Reading Order
 
 For maintainers:
 
 1. `README.md`
-2. `docs/reference/markdown-authoring.md`
-3. `docs/reference/frontmatter-reference.md`
-4. `docs/reference/document-types.md`
-5. `docs/reference/instruction-authoring.md`
-6. `docs/reference/targets.md`
-7. `docs/reference/plugins.md`
-8. `docs/reference/benchmark-format.md`
-9. `docs/reference/run-log-format.md`
-10. `docs/decisions/*.md`
+2. `docs/architecture/codex-native-subagents.md`
+3. `targets/codex-cli/README.md`
