@@ -1,9 +1,0 @@
-{
-  "schema_version": 1,
-  "nous_mode": false,
-  "activated_at": null,
-  "activated_by": null,
-  "last_updated_at": "2026-07-16T08:27:49.494572+00:00",
-  "target": "gemini-cli",
-  "profile": "gemini"
-}
