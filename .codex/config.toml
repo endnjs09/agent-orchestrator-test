@@ -1,0 +1,10 @@
+# Logos-managed Codex project configuration.
+
+approval_policy = "on-request"
+sandbox_mode = "workspace-write"
+
+[sandbox_workspace_write]
+network_access = false
+
+[agents]
+enabled = true
