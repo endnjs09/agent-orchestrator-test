@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from pathlib import Path
 
-from logos_installer.install import read_manifest
+from logos_installer.install import is_managed, read_manifest
 from logos_installer.models import InstallResult
 
 
@@ -25,10 +25,17 @@ def uninstall_logos(root: Path) -> InstallResult:
         if not isinstance(value, str):
             continue
         relative = Path(value)
+        if relative.is_absolute() or ".." in relative.parts:
+            warnings.append(f"Skipped unsafe manifest path: {value}")
+            continue
         path = root / relative
         if path.exists():
-            path.unlink()
-            removed.append(relative)
+            if is_managed(path, relative, manifest):
+                path.unlink()
+                removed.append(relative)
+            else:
+                skipped.append(relative)
+                warnings.append(f"Skipped modified managed file: {relative.as_posix()}")
         else:
             skipped.append(relative)
 

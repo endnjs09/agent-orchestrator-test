@@ -1,4 +1,0 @@
-[profile]
-name = "codex"
-mode = "nous"
-target = "codex-cli"

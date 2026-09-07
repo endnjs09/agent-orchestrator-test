@@ -1,2 +1,0 @@
-# Final Response Rubric
-
